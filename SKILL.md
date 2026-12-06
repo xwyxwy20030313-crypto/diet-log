@@ -8,24 +8,24 @@ description: |
   降级：无外部依赖，无降级场景。
 display_name: 健身饮食记录
 display_name_en: Fitness Diet Log
-description_zh: "一站式健身饮食助手。三大能力：①健身训练营养——减脂方案、增肌碳水调节、增肌减脂可行性判断；②饮食记录——口述、标签截图、拍照识别三入口核算碳蛋脂，自带 1677 条中国食物成分表查表，首次使用引导建档（含拍照定标）；③膳食与微量元素——男女分版营养素参考值、缺乏信号对照、先食物后补剂的两级建议。"
-description_en: "An all-in-one fitness diet assistant. Three modules: 1) Training nutrition — cutting plans, bulking carb-wave adjustment, and recomp feasibility; 2) Diet logging — log by text, label photo or meal photo, with a built-in 1677-item Chinese food composition table and onboarding profile (incl. photo calibration); 3) Diet & micronutrients — male/female RNI-UL reference, deficiency signals, food-first then supplement advice."
+description_zh: "拍照/口述记饮食，一键生成单文件 HTML 饮食看板。内置 1677 条中国食物成分表与个人专属食物库（蛋白粉/燕麦拍一次标签永久复用），精准算碳蛋脂与热量差额；不健身也能调健康饮食，健身人群附带减脂/增肌方案、微量元素与肌酸/补剂避坑指南。"
+description_en: "Log meals by text, nutrition label, or photo and generate a single-file HTML diet dashboard. Built-in 1677-item Chinese food composition table plus a personal custom-food store (save protein powder/oats labels once, reuse forever), accurate macro & calorie tracking, cutting/bulking plans, DRIs micronutrients, and evidence-based supplement guidance."
 examples_zh:
-- "我要开始减脂，63kg，每周练 3 次，帮我安排饮食"
-- "记一下中午吃的：米饭 200g、西兰花 150g，帮我算下碳蛋脂"
-- "训练后总是抽筋，我是不是缺什么营养？要不要吃补剂？"
+- "记一下午饭：熟米饭 200g、去皮鸡腿 150g、西兰花 150g，算碳蛋脂并生成 HTML 看板"
+- "我要开始减脂，每周练 3 次，帮我算每天碳蛋脂目标并建档"
+- "健身有必要买肌酸、BCAA 和左旋肉碱吗？训练后老抽筋是不是缺什么？"
 examples_en:
-- "I want to start cutting. 63kg, training 3x a week. Plan my meals."
-- "Logging my lunch: 200g rice and 150g broccoli. Calculate my macros."
-- "I keep getting cramps after workouts. Am I missing any nutrients? Should I take supplements?"
-version: 1.6.0
+- "Log my lunch: 200g cooked rice, 150g skinless chicken thigh, 150g broccoli — calculate macros and generate my HTML dashboard."
+- "I want to start cutting, training 3x a week. Set up my profile and daily macro targets."
+- "Are creatine, BCAA, or L-carnitine worth buying? I also get cramps after workouts — am I missing any nutrients?"
+version: 1.6.1
 author: "我不是夏威夷"
 license: MIT
 slug: fitness-diet-log
 category: "健身"
 tags: ["健身", "饮食", "健康饮食", "饮食结构改善", "减脂", "增肌", "减肥", "健身餐", "算热量", "卡路里", "碳蛋脂", "饮食记录", "营养", "补剂"]
 allowed-tools: Read, Write, Bash
-summary: "一站式健身饮食助手：减脂/增肌方案、饮食记录与拍照核算、男女分版微量元素与补剂建议，自带 1677 条中国食物成分表查表"
+summary: "拍照/口述记饮食并生成单文件 HTML 饮食看板，内置 1677 条食物成分表与个人专属食物库，附带减脂/增肌方案、微量元素与补剂避坑指南"
 ---
 
 # 健身饮食记录
