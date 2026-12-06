@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+_archive-v1/
+DEVELOPER.md
