@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""健身饮食前后端分离引擎（方案 B：独立 diet_data.js 数据库 + 苹果健康/华为运动健康双主题 HTML 前端）。"""
+"""健身饮食前后端分离引擎（方案 B：独立 diet_data.js 数据库 + 极简趋势版/运动能量盘版双主题 HTML 前端）。"""
 import argparse
 import html
 import json
@@ -136,7 +136,7 @@ def merge_data(existing, incoming):
     return merged
 
 
-APPLE_TEMPLATE = """<!DOCTYPE html>
+MINIMAL_TEMPLATE = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -150,10 +150,10 @@ APPLE_TEMPLATE = """<!DOCTYPE html>
     --text-2: #3C3C43;
     --text-3: #8E8E93;
     --sep: rgba(60, 60, 67, 0.16);
-    --apple-red: #FF2D55;
-    --apple-orange: #FF9500;
-    --apple-green: #34C759;
-    --apple-blue: #007AFF;
+    --accent-red: #FF2D55;
+    --accent-orange: #FF9500;
+    --accent-green: #34C759;
+    --accent-blue: #007AFF;
     --radius: 16px;
   }
   [data-theme="dark"] {
@@ -175,11 +175,11 @@ APPLE_TEMPLATE = """<!DOCTYPE html>
   .nav-head h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.8px; }
   .nav-right { display: flex; align-items: center; gap: 10px; }
   .avatar {
-    width: 34px; height: 34px; border-radius: 50%; background: var(--apple-blue); color: #fff;
+    width: 34px; height: 34px; border-radius: 50%; background: var(--accent-blue); color: #fff;
     display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
   }
   .pill-btn {
-    border: none; background: var(--card); color: var(--apple-blue); padding: 7px 13px;
+    border: none; background: var(--card); color: var(--accent-blue); padding: 7px 13px;
     border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
   }
   .sec-hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: -10px; padding: 0 4px; }
@@ -278,10 +278,10 @@ const fmt = v => (v == null || v === "") ? "-" : (Number.isInteger(Number(v)) ? 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let daily = [], selDate = null, activeMetric = "kcal";
 const METRICS = [
-  { key: "kcal", name: "膳食能量", unit: "千卡", color: "var(--apple-red)", targetKey: "目标热量" },
-  { key: "pro", name: "蛋白质", unit: "克", color: "var(--apple-green)", targetKey: "目标蛋白g" },
-  { key: "carb", name: "碳水化合物", unit: "克", color: "var(--apple-orange)", targetKey: "目标碳水g" },
-  { key: "fat", name: "总脂肪", unit: "克", color: "var(--apple-blue)", targetKey: "目标脂肪g" },
+  { key: "kcal", name: "膳食能量", unit: "千卡", color: "var(--accent-red)", targetKey: "目标热量" },
+  { key: "pro", name: "蛋白质", unit: "克", color: "var(--accent-green)", targetKey: "目标蛋白g" },
+  { key: "carb", name: "碳水化合物", unit: "克", color: "var(--accent-orange)", targetKey: "目标碳水g" },
+  { key: "fat", name: "总脂肪", unit: "克", color: "var(--accent-blue)", targetKey: "目标脂肪g" },
 ];
 function buildDaily() {
   const map = {};
@@ -379,7 +379,7 @@ buildDaily(); render();
 </html>
 """
 
-HUAWEI_TEMPLATE = """<!DOCTYPE html>
+ENERGY_TEMPLATE = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -388,11 +388,11 @@ HUAWEI_TEMPLATE = """<!DOCTYPE html>
 <style>
   :root {
     --bg: #F1F3F5; --card: #FFFFFF; --soft: #F7F8FA; --text: #182431; --text-2: #55606E; --text-3: #8A94A6; --line: #E5E8EE;
-    --hw-orange: #FF6B2B; --hw-orange-soft: #FFF1EB; --hw-green: #00C48C; --hw-green-soft: #E6F9F3;
-    --hw-blue: #0A59F7; --hw-blue-soft: #E8F1FF; --hw-amber-soft: #FFF8E6; --radius: 22px;
+    --energy-orange: #FF6B2B; --energy-orange-soft: #FFF1EB; --energy-green: #00C48C; --energy-green-soft: #E6F9F3;
+    --energy-blue: #0A59F7; --energy-blue-soft: #E8F1FF; --energy-amber-soft: #FFF8E6; --radius: 22px;
   }
   * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
-  body { margin: 0; padding: 24px 18px 60px; font-family: "HarmonyOS Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); }
+  body { margin: 0; padding: 24px 18px 60px; font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); }
   .wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
   .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
   .brand { display: flex; align-items: center; gap: 10px; }
@@ -403,7 +403,7 @@ HUAWEI_TEMPLATE = """<!DOCTYPE html>
   .btn.orange { background: linear-gradient(135deg, #FF7A33, #FF5722); color: #fff; }
   .date-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
   .date-chip { flex: 0 0 auto; border: none; background: var(--card); color: var(--text-2); padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .date-chip.active { background: var(--hw-orange); color: #fff; box-shadow: 0 4px 12px rgba(255,107,43,0.28); }
+  .date-chip.active { background: var(--energy-orange); color: #fff; box-shadow: 0 4px 12px rgba(255,107,43,0.28); }
   .hero { background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF8 100%); border-radius: var(--radius); padding: 22px 24px; box-shadow: 0 4px 18px rgba(24,36,49,0.05); display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: center; }
   @media (max-width: 780px) { .hero { grid-template-columns: 1fr; } }
   .gauge-box { display: flex; flex-direction: column; align-items: center; position: relative; }
@@ -411,7 +411,7 @@ HUAWEI_TEMPLATE = """<!DOCTYPE html>
   .gauge-center { position: absolute; bottom: 14px; text-align: center; }
   .gauge-label { font-size: 12px; color: var(--text-3); }
   .gauge-num { font-size: 32px; font-weight: 800; color: var(--text); letter-spacing: -1px; margin: 2px 0; }
-  .gauge-unit { font-size: 12px; color: var(--hw-orange); font-weight: 600; }
+  .gauge-unit { font-size: 12px; color: var(--energy-orange); font-weight: 600; }
   .macro-panel { display: flex; flex-direction: column; gap: 14px; }
   .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .kpi { background: var(--soft); border-radius: 14px; padding: 10px 12px; }
@@ -428,15 +428,15 @@ HUAWEI_TEMPLATE = """<!DOCTYPE html>
   .card-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .card-hd h2 { margin: 0; font-size: 16px; font-weight: 700; }
   .tag { font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: 600; }
-  .tag.green { background: var(--hw-green-soft); color: var(--hw-green); }
-  .tag.orange { background: var(--hw-orange-soft); color: var(--hw-orange); }
+  .tag.green { background: var(--energy-green-soft); color: var(--energy-green); }
+  .tag.orange { background: var(--energy-orange-soft); color: var(--energy-orange); }
   .meal-stack { display: flex; flex-direction: column; gap: 10px; }
   .meal-row { background: var(--soft); border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
   .meal-dot { width: 34px; height: 34px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
-  .meal-dot.b { background: var(--hw-amber-soft); color: #D48806; }
-  .meal-dot.l { background: var(--hw-green-soft); color: var(--hw-green); }
-  .meal-dot.s { background: var(--hw-blue-soft); color: var(--hw-blue); }
-  .meal-dot.d { background: var(--hw-orange-soft); color: var(--hw-orange); }
+  .meal-dot.b { background: var(--energy-amber-soft); color: #D48806; }
+  .meal-dot.l { background: var(--energy-green-soft); color: var(--energy-green); }
+  .meal-dot.s { background: var(--energy-blue-soft); color: var(--energy-blue); }
+  .meal-dot.d { background: var(--energy-orange-soft); color: var(--energy-orange); }
   .meal-body { flex: 1; }
   .meal-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
   .meal-desc { font-size: 13px; color: var(--text-2); line-height: 1.55; }
@@ -447,7 +447,7 @@ HUAWEI_TEMPLATE = """<!DOCTYPE html>
   .chart-svg { width: 100%; height: 165px; overflow: visible; }
   .tabs { display: flex; gap: 16px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
   .tab { background: none; border: none; padding: 8px 2px 10px; font-size: 14px; font-weight: 600; color: var(--text-3); cursor: pointer; border-bottom: 2px solid transparent; }
-  .tab.active { color: var(--hw-orange); border-bottom-color: var(--hw-orange); }
+  .tab.active { color: var(--energy-orange); border-bottom-color: var(--energy-orange); }
   .pane { display: none; }
   .pane.active { display: block; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -476,8 +476,8 @@ HUAWEI_TEMPLATE = """<!DOCTYPE html>
     <div class="macro-panel">
       <div class="kpi-strip">
         <div class="kpi"><div class="k">今日目标</div><div class="v" id="kTarget">-</div></div>
-        <div class="kpi"><div class="k">已摄入</div><div class="v" style="color:var(--hw-orange)" id="kActual">-</div></div>
-        <div class="kpi"><div class="k">达成率</div><div class="v" style="color:var(--hw-green)" id="kPct">-</div></div>
+        <div class="kpi"><div class="k">已摄入</div><div class="v" style="color:var(--energy-orange)" id="kActual">-</div></div>
+        <div class="kpi"><div class="k">达成率</div><div class="v" style="color:var(--energy-green)" id="kPct">-</div></div>
       </div>
       <div id="macroBars"></div>
     </div>
@@ -526,7 +526,7 @@ function render() {
   const cur = daily.find(d => d.date === selDate) || { date: "-", kcal: 0, pro: 0, carb: 0, fat: 0, rows: [] };
   const tKcal = num(prof["目标热量"]), tPro = num(prof["目标蛋白g"]), tCarb = num(prof["目标碳水g"]), tFat = num(prof["目标脂肪g"]);
   const pct = tKcal > 0 ? Math.min(1, cur.kcal / tKcal) : 0, r = 86, cx = 110, cy = 112, arcLen = Math.PI * r, dash = (arcLen * pct).toFixed(1);
-  document.getElementById("gaugeSvg").innerHTML = `<path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="#ECEFF4" stroke-width="16" stroke-linecap="round"/><path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="url(#hwGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${dash} ${arcLen.toFixed(1)}"/><defs><linearGradient id="hwGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00C48C"/><stop offset="100%" stop-color="#FF6B2B"/></linearGradient></defs>`;
+  document.getElementById("gaugeSvg").innerHTML = `<path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="#ECEFF4" stroke-width="16" stroke-linecap="round"/><path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="url(#energyGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${dash} ${arcLen.toFixed(1)}"/><defs><linearGradient id="energyGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00C48C"/><stop offset="100%" stop-color="#FF6B2B"/></linearGradient></defs>`;
   const diff = tKcal - cur.kcal;
   document.getElementById("gaugeLabel").textContent = tKcal > 0 ? (diff >= 0 ? "还可以吃" : "已超出预算") : "今日已摄入";
   document.getElementById("gaugeNum").textContent = tKcal > 0 ? fmt(Math.abs(diff)) : fmt(cur.kcal);
@@ -586,14 +586,14 @@ def render_template(template, title, data_filename):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="健身饮食前后端分离引擎（diet_data.js + 苹果/华为双主题 HTML）")
+    parser = argparse.ArgumentParser(description="健身饮食前后端分离引擎（diet_data.js + 极简趋势版/运动能量盘版双主题 HTML）")
     parser.add_argument("--read", help="从 diet_data.js、.json 或旧版 .html 读取内置数据")
     parser.add_argument("--input", help="输入 JSON 路径（含 rows / profile / custom_foods）")
     parser.add_argument("--xlsx", help="从旧版 Excel (.xlsx) 迁移导入")
     parser.add_argument("--output", help="输出 HTML 路径（如 饮食看板.html）")
     parser.add_argument("--data", help="独立 JS 数据文件路径（默认为输出 HTML 同目录的 diet_data.js）")
     parser.add_argument("--merge", action="store_true", help="与已有 diet_data.js 增量合并")
-    parser.add_argument("--theme", choices=["apple", "huawei", "both"], default="apple", help="前端主题：apple（苹果健康风）、huawei（华为运动健康风）、both（两版都生成）")
+    parser.add_argument("--theme", choices=["minimal", "energy", "both"], default="minimal", help="前端主题：minimal（极简趋势版）、energy（运动能量盘版）、both（两版都生成）")
     parser.add_argument("--title", default=None, help="网页标题")
     args = parser.parse_args()
 
@@ -630,18 +630,18 @@ def main():
     data_filename = data_path.name
 
     outputs = []
-    if args.theme == "apple":
-        out_path.write_text(render_template(APPLE_TEMPLATE, title, data_filename), encoding="utf-8")
+    if args.theme == "minimal":
+        out_path.write_text(render_template(MINIMAL_TEMPLATE, title, data_filename), encoding="utf-8")
         outputs.append(str(out_path))
-    elif args.theme == "huawei":
-        out_path.write_text(render_template(HUAWEI_TEMPLATE, title, data_filename), encoding="utf-8")
+    elif args.theme == "energy":
+        out_path.write_text(render_template(ENERGY_TEMPLATE, title, data_filename), encoding="utf-8")
         outputs.append(str(out_path))
     else:
-        apple_path = out_path.with_name(f"{out_path.stem}_apple{out_path.suffix}")
-        huawei_path = out_path.with_name(f"{out_path.stem}_huawei{out_path.suffix}")
-        apple_path.write_text(render_template(APPLE_TEMPLATE, f"{title}（苹果健康风）", data_filename), encoding="utf-8")
-        huawei_path.write_text(render_template(HUAWEI_TEMPLATE, f"{title}（华为运动健康风）", data_filename), encoding="utf-8")
-        outputs.extend([str(apple_path), str(huawei_path)])
+        minimal_path = out_path.with_name(f"{out_path.stem}_minimal{out_path.suffix}")
+        energy_path = out_path.with_name(f"{out_path.stem}_energy{out_path.suffix}")
+        minimal_path.write_text(render_template(MINIMAL_TEMPLATE, f"{title}（极简趋势版）", data_filename), encoding="utf-8")
+        energy_path.write_text(render_template(ENERGY_TEMPLATE, f"{title}（运动能量盘版）", data_filename), encoding="utf-8")
+        outputs.extend([str(minimal_path), str(energy_path)])
 
     print(json.dumps({
         "ok": True,

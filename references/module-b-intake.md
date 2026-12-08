@@ -121,10 +121,10 @@
 
 ## 六、独立数据库与 HTML 看板（方案 B 前后端分离）
 
-- **标准架构**：独立数据文件 `diet_data.js`（同时存 `profile`、`custom_foods` 与 `rows`）+ 固定 HTML 前端外壳（支持苹果健康风 / 华为运动健康风 / 两版同时生成）。改完 `diet_data.js` 后浏览器直接刷新 HTML 即生效。
+- **标准架构**：独立数据文件 `diet_data.js`（同时存 `profile`、`custom_foods` 与 `rows`）+ 固定 HTML 前端外壳（支持极简趋势版 / 运动能量盘版 / 两版同时生成）。改完 `diet_data.js` 后浏览器直接刷新 HTML 即生效。
 - 读写与渲染统一用 `scripts/render_diet_html.py`：
   - 读取已有档案、专属食物库与历史记录：`python3 scripts/render_diet_html.py --read <diet_data.js路径>`
-  - 增量写入并生成/刷新 HTML 看板：`python3 scripts/render_diet_html.py --input <JSON路径> --output <html路径> --theme <apple|huawei|both> --merge`（默认 `--theme apple`，用户选两版时用 `both`）
+  - 增量写入并生成/刷新 HTML 看板：`python3 scripts/render_diet_html.py --input <JSON路径> --output <html路径> --theme <minimal|energy|both> --merge`（默认 `--theme minimal`，用户选两版时用 `both`）
   - 一次性从旧版 Excel 迁移：`python3 scripts/render_diet_html.py --xlsx <xlsx路径> --output <html路径> --theme both`
 - **保留兼容（可选旧表工具）**：`scripts/build_diet_xlsx.py` 仅作旧版 `.xlsx` 导出/迁移保留；JSON 数值字段含热量千卡均必须为数字，缺失留空不填 0。
 
