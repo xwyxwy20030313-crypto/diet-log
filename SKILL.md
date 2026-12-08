@@ -8,8 +8,8 @@ description: |
   降级：无外部依赖，无降级场景。
 display_name: 健身饮食记录
 display_name_en: Fitness Diet Log
-description_zh: "拍照/口述记饮食，独立 diet_data.js 数据库搭配「极简趋势版 / 运动能量盘版」双主题 HTML 看板任选。内置 1677 条中国食物成分表与个人专属食物库（蛋白粉/燕麦拍一次标签永久复用），精准算碳蛋脂与热量差额；不健身也能调健康饮食，健身人群附带减脂/增肌方案、微量元素与肌酸/补剂避坑指南。"
-description_en: "Log meals by text, nutrition label, or photo into a decoupled diet_data.js store paired with Minimal Trend or Energy Gauge style HTML dashboards. Built-in 1677-item Chinese food composition table plus a personal custom-food store (save protein powder/oats labels once, reuse forever), cutting/bulking plans, DRIs micronutrients, and evidence-based supplement guidance."
+description_zh: "拍照/口述记饮食，独立 diet_data.js 数据库搭配「极简高级风 / 运动风」双主题 HTML 看板任选。内置 1677 条中国食物成分表与个人专属食物库（蛋白粉/燕麦拍一次标签永久复用），精准算碳蛋脂与热量差额；不健身也能调健康饮食，健身人群附带减脂/增肌方案、微量元素与肌酸/补剂避坑指南。"
+description_en: "Log meals by text, nutrition label, or photo into a decoupled diet_data.js store paired with Minimalist or Sporty Energy style HTML dashboards. Built-in 1677-item Chinese food composition table plus a personal custom-food store (save protein powder/oats labels once, reuse forever), cutting/bulking plans, DRIs micronutrients, and evidence-based supplement guidance."
 examples_zh:
 - "记一下午饭：熟米饭 200g、去皮鸡腿 150g、西兰花 150g，算碳蛋脂并生成 HTML 饮食看板"
 - "我要开始减脂，每周练 3 次，帮我算每天碳蛋脂目标并建档"
@@ -25,7 +25,7 @@ slug: fitness-diet-log
 category: "健身"
 tags: ["健身", "饮食", "健康饮食", "饮食结构改善", "减脂", "增肌", "减肥", "健身餐", "算热量", "卡路里", "碳蛋脂", "饮食记录", "营养", "补剂"]
 allowed-tools: Read, Write, Bash
-summary: "拍照/口述记饮食，diet_data.js 前后端分离 + 极简趋势版/运动能量盘版双主题 HTML 看板任选，内置 1677 条食物成分表与个人专属食物库"
+summary: "拍照/口述记饮食，diet_data.js 前后端分离 + 极简高级风/运动风双主题 HTML 看板任选，内置 1677 条食物成分表与个人专属食物库"
 ---
 
 # 健身饮食记录
@@ -59,7 +59,7 @@ summary: "拍照/口述记饮食，diet_data.js 前后端分离 + 极简趋势�
 
 1. **查表硬门禁**：只要输出任何食物的热量/碳蛋脂数值（口述或拍照），**除用户直接发了包装营养标签图外，严禁凭模型记忆裸估**，必须先运行 `python3 scripts/query_food.py --name <食物名>` 查 1677 条成分表（或明确引用 `module-b-intake.md` 已核实表），并在结果中注明数据来源。
 2. **拍照硬门禁**：收到餐食照片时，必须先检查档案定标值 → 再核对画面有无参照物/用户是否报尺寸 → 无参照物且未报尺寸时**必须先问尺寸，禁止脑补** → 拿到尺寸后再跑 `query_food.py` 算营养值。
-3. **前后端分离 HTML 账本与双主题硬门禁**：不再生成 `.xlsx` 主文件，每位用户维护**一份独立数据文件 `diet_data.js` + 前端 HTML 看板**（`diet_data.js` 同时存「用户档案 + 拍照定标 + 专属常吃食物库 + 饮食明细」，改完数据浏览器直接刷新 HTML 即生效）。读档跑 `python3 scripts/render_diet_html.py --read <diet_data.js路径>`；记账/建档/存标签跑 `python3 scripts/render_diet_html.py --input <json> --output <html路径> --theme <minimal|energy|both> --merge`（首次生成看板时主动让用户选偏好：**极简趋势版** / **运动能量盘版** / **两版都保留**）。用户常吃食物库优先级高于 1677 条通用成分表。
+3. **前后端分离 HTML 账本与双主题硬门禁**：不再生成 `.xlsx` 主文件，每位用户维护**一份独立数据文件 `diet_data.js` + 前端 HTML 看板**（`diet_data.js` 同时存「用户档案 + 拍照定标 + 专属常吃食物库 + 饮食明细」，改完数据浏览器直接刷新 HTML 即生效）。读档跑 `python3 scripts/render_diet_html.py --read <diet_data.js路径>`；记账/建档/存标签跑 `python3 scripts/render_diet_html.py --input <json> --output <html路径> --theme <minimal|energy|both> --merge`（首次生成看板时主动让用户选偏好：**极简高级风** / **运动风** / **两版都保留**）。用户常吃食物库优先级高于 1677 条通用成分表。
 
 ## 初次引导与画像补全（会话开始必做）
 
@@ -68,7 +68,7 @@ summary: "拍照/口述记饮食，diet_data.js 前后端分离 + 极简趋势�
 0. **开场白（无历史档案时，照此模板说，不要自由发挥）**：
 
 > 您好，我是您的健身饮食助手。我可以帮您做这 4 件事：
-> 1. **饮食记录与拍照算热量**：口述报数、发包装营养标签或拍餐食照片，帮您查 1677 条中国食物成分表算碳蛋脂和热量，数据存进独立 `diet_data.js` 文件，可自由选择 **极简趋势版** 或 **运动能量盘版** HTML 看板查看（改完数据刷新即生效）。
+> 1. **饮食记录与拍照算热量**：口述报数、发包装营养标签或拍餐食照片，帮您查 1677 条中国食物成分表算碳蛋脂和热量，数据存进独立 `diet_data.js` 文件，可自由选择 **极简高级风** 或 **运动风** HTML 看板查看（改完数据刷新即生效）。
 > 2. **减脂 / 增肌饮食方案**：按您的体重、性别和训练量算每天碳蛋脂目标，配合 10 天复盘微调。
 > 3. **膳食结构与补剂建议**：按中国膳食指南评估吃得健不健康，提供微量元素与常见运动补剂（肌酸、蛋白粉、咖啡因、鱼油、β-丙氨酸、电解质及避坑清单）的循证建议。
 > 4. **专属个人饮食库（一次录入，长期复用）**：在本地为您记住专属的拍照量尺和常吃食物标签，以后报“一勺蛋白粉”“一碗燕麦”直接按您买的那款精准核算，不用反复发图。
@@ -77,7 +77,7 @@ summary: "拍照/口述记饮食，diet_data.js 前后端分离 + 极简趋势�
 > - **直接开记**：现在就告诉我吃了什么，或发一张餐食照片。
 > - **花 1 分钟建立专属档案（推荐，越用越准）**：
 >   1. 您的目标（只想吃得健康 / 减脂 / 增肌）以及性别、体重；
->   2. **看板风格偏好**：极简趋势版（置顶卡片+趋势图） / 运动能量盘版（半圆预算盘+供能比） / 两版都保留；
+>   2. **看板风格偏好**：极简高级风（三色圆环+4卡） / 运动风（科技蓝五栏导航） / 两版都保留；
 >   3. **拍照量尺（选填，拍照估重准一倍）**：中指第一节长度、手机长×宽、中指全长（单位 cm）；
 >   4. **常吃固定食物（选填）**：把您长期吃的蛋白粉、燕麦、牛奶等包装背面的**营养成分表**拍给我，我立刻存进您的专属食物库（连勺称重扣几克这类习惯也会一并记住）。
 
