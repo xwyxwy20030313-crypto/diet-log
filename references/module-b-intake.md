@@ -119,16 +119,14 @@
 
 ---
 
-## 六、Excel 记录表
+## 六、独立数据库与 HTML 看板（方案 B 前后端分离）
 
-- 每位记录人一张独立文件，命名：`饮食记录_<记录人名>_碳蛋脂核对表.xlsx`（记录人名由用户指定），放工作区根目录。
-- 格式：**一天一行汇总行**——餐次列填「全天合计」；食物列把当天所有食物连写并在每样后带克数（如「燕麦78.8g + 蒸鸡蛋3个(去壳105g)」）；分量克/蛋白质/碳水/脂肪/热量为当日各自加总。
-- 读取/生成/增量更新用 `scripts/build_diet_xlsx.py`：
-  - 读取已有档案与历史行：`python3 scripts/build_diet_xlsx.py --read <xlsx路径>`
-  - 增量写入/更新（推荐，自动保留历史行与已有档案字段）：`python3 scripts/build_diet_xlsx.py --input <JSON路径> --output <xlsx路径> --merge`
-  - 生成直观 HTML 可视化看板（推荐在每次记账后或用户想看图表时运行）：`python3 scripts/render_diet_html.py --xlsx <xlsx路径>`（默认在同目录生成 `<原文件名>_看板.html`）
-  - JSON 键：日期、餐次、食物、分量克、蛋白质克、碳水克、脂肪克、热量千卡（数值字段含热量千卡均必须为数字，缺则留空）；可选 `profile` 键（字段见 PROFILE_COLS）。脚本输出「概览/饮食记录/**用户档案**/待补齐/使用说明」五张表；pending 数即缺字段行数，应向用户说明（底层读写由 `scripts/_workbook.py` 承担）。
-- 环境：纯 Python 标准库实现，无 openpyxl 依赖。
+- **标准架构**：独立数据文件 `diet_data.js`（同时存 `profile`、`custom_foods` 与 `rows`）+ 固定 HTML 前端外壳（支持苹果健康风 / 华为运动健康风 / 两版同时生成）。改完 `diet_data.js` 后浏览器直接刷新 HTML 即生效。
+- 读写与渲染统一用 `scripts/render_diet_html.py`：
+  - 读取已有档案、专属食物库与历史记录：`python3 scripts/render_diet_html.py --read <diet_data.js路径>`
+  - 增量写入并生成/刷新 HTML 看板：`python3 scripts/render_diet_html.py --input <JSON路径> --output <html路径> --theme <apple|huawei|both> --merge`（默认 `--theme apple`，用户选两版时用 `both`）
+  - 一次性从旧版 Excel 迁移：`python3 scripts/render_diet_html.py --xlsx <xlsx路径> --output <html路径> --theme both`
+- **保留兼容（可选旧表工具）**：`scripts/build_diet_xlsx.py` 仅作旧版 `.xlsx` 导出/迁移保留；JSON 数值字段含热量千卡均必须为数字，缺失留空不填 0。
 
 ### 读写失败的降级路径（禁止静默失败）
 
