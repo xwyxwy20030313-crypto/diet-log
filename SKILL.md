@@ -18,7 +18,7 @@ examples_en:
 - "Log my lunch: 200g cooked rice, 150g skinless chicken thigh, 150g broccoli — calculate macros and generate my HTML dashboards."
 - "I want to start cutting, training 3x a week. Set up my profile and daily macro targets."
 - "Are creatine, BCAA, or L-carnitine worth buying? I also get cramps after workouts — am I missing any nutrients?"
-version: 1.7.2
+version: 1.7.3
 author: "我不是夏威夷"
 license: MIT
 slug: fitness-diet-log
@@ -77,7 +77,7 @@ summary: "拍照/口述记饮食，diet_data.js 前后端分离 + 极简高级�
 > - **直接开记**：现在就告诉我吃了什么，或发一张餐食照片。
 > - **花 1 分钟建立专属档案（推荐，越用越准）**：
 >   1. 您的目标（只想吃得健康 / 减脂 / 增肌）以及性别、体重；
->   2. **看板风格偏好**：极简高级风（三色圆环+4卡） / 运动风（半圆预算盘+供能比） / 两版都保留；
+>   2. **看板风格偏好**：极简高级风（热量圆环+供能比+四指标趋势图） / 运动风（半圆预算盘+供能比） / 两版都保留；
 >   3. **拍照量尺（选填，拍照估重准一倍）**：中指第一节长度、手机长×宽、中指全长（单位 cm）；
 >   4. **常吃固定食物（选填）**：把您长期吃的蛋白粉、燕麦、牛奶等包装背面的**营养成分表**拍给我，我立刻存进您的专属食物库（称重去皮或每勺净重这类习惯也会一并记住）。
 
