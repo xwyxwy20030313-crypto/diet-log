@@ -1,22 +1,19 @@
 ---
 name: fitness-diet-log
 description: |
-  做什么：一站式健身饮食技能包，三大模块——①健身训练营养（模块A）：增肌减脂可行性判断（能否并行）+ 减脂拉锯战（按体重性别运动量查表算碳蛋白脂、三餐清单、10天复盘）+ 碳水波浪调节法（增肌期按饥饿感状态调碳水），一条工作流覆盖减脂/增肌/并行；②饮食记录与核算（模块B）：口述报数、标签截图、拍照识别三入口，换算碳蛋脂热量，成分表查表，输出「已吃→应吃→差额」对照并维护独立 diet_data.js 与双主题 HTML 看板，首次使用引导建档（目标+定标三问：中指第一节→手机长宽→中指全长，写入 diet_data.js 用户档案）；③膳食与微量元素（模块C）：男女分版 RNI/UL（DRIs 2023 固定值口径，不按体重乘）、缺乏信号对照、两级方案（先食物查表再补剂带 UL）。
-  何时触发：「健身饮食记录」「健身包」「减脂拉锯战」「增肌减脂」「增肌减脂同时进行」「帮我算减脂每天吃多少碳水蛋白脂肪」「制定减脂三餐计划」「想增肌又怕胖」「减脂怕掉肌肉」「碳水吃多少怎么调」「体重不动/不长肌肉怎么办」「健身饮食怎么安排」；饮食记录类：「记一下吃的」「算碳蛋脂」「算热量」「饮食记录」「报数」「我应该吃多少」「今天吃得怎么样/还差多少」；拍照核算类：发食物/餐食照片要算吃的、拍照记饮食；微量元素类：「缺什么」「要不要吃补剂」「吃什么补镁/锌/铁」「抽筋/疲劳是不是缺什么」「血检缺铁/维D低怎么办」；不吃健身、只想吃得健康类：「我想吃得更健康」「帮我调整饮食结构」「我这饮食健康吗」「蔬菜奶类吃够没有」「怎么吃才均衡」；或用户想开始减脂、处于增肌期、饮食拿不准想调整。
-  不用于：训练动作与计划编排（练什么动作几组几次）；药物/补剂方案评价；糖尿病等疾病、孕期哺乳期、未成年人的饮食（一律建议就医）；生酮/断食等特定饮食法评价。
-  依赖：无外部依赖，纯查表计算与知识判断（本机 Python 3 纯标准库用于本地查表与 HTML 看板渲染）。
-  降级：无外部依赖，无降级场景。
-display_name: 健身饮食记录
-display_name_en: Fitness Diet Log
-description_zh: "拍照/口述记饮食，独立 diet_data.js 数据库搭配「极简高级风 / 运动风」双主题 HTML 看板任选。内置 1677 条中国食物成分表与个人专属食物库（蛋白粉/燕麦拍一次标签永久复用），精准算碳蛋脂与热量差额；不健身也能调健康饮食，健身人群附带减脂/增肌方案、微量元素与肌酸/补剂避坑指南。"
-description_en: "Log meals by text, nutrition label, or photo into a decoupled diet_data.js store paired with Minimalist or Sporty Energy style HTML dashboards. Built-in 1677-item Chinese food composition table plus a personal custom-food store (save protein powder/oats labels once, reuse forever), cutting/bulking plans, DRIs micronutrients, and evidence-based supplement guidance."
+  给普通人和健身人群的科学饮食与记账助手。拍照、发包装标签或口述吃喝，按中国食物成分表精准算热量和碳水蛋白脂肪，自动生成可视化饮食看板与每日差额；拍一次常吃的蛋白粉或燕麦标签即可长期复用。健身人群可按体重和训练量定制减脂/增肌三餐与复盘微调，不健身也能按中国居民膳食指南改善日常饮食结构，并附带微量元素排查与常见补剂避坑建议。含安全边界，不编排训练动作，不替代医生诊断，疾病、孕期哺乳期及未成年人饮食建议遵医嘱。
+  适用场景：记录每日饮食、拍照算热量与碳蛋脂、看今天还差多少、制定减脂三餐或增肌碳水调整、判断能否增肌减脂同时进行、想吃得更健康改善饮食结构、排查抽筋疲劳缺什么微量元素、评估肌酸/蛋白粉/BCAA等补剂是否有必要。
+display_name: 健身饮食助手 | 拍照算热量·减脂·增肌
+display_name_en: Fitness Diet Assistant | Macros, Cutting & Bulking
+description_zh: "给普通人和健身人群的科学饮食与记账助手。拍照、发标签或口述吃喝，查 1677 种中国常见食物成分表算清热量和碳水蛋白脂肪，自动生成高颜值可视化饮食看板（两套风格任选、本地保存随时回看）；常吃的蛋白粉和燕麦拍一次标签即可长期复用。健身人群附带减脂/增肌方案、微量元素排查与补剂避坑指南，不健身也能轻松调好日常三餐结构。"
+description_en: "A science-backed diet tracker and nutrition assistant for everyday eaters and fitness enthusiasts. Log meals by text, nutrition label, or photo using a 1,677-item Chinese food composition table to calculate calories and macros with visual dashboards in two selectable themes. Save your go-to foods like protein powder or oats once for accurate reuse, get personalized cutting or bulking meal targets, improve daily eating habits without working out, and receive evidence-based micronutrient and supplement guidance."
 examples_zh:
-- "记一下午饭：熟米饭 200g、去皮鸡腿 150g、西兰花 150g，算碳蛋脂并生成 HTML 饮食看板"
-- "我要开始减脂，每周练 3 次，帮我算每天碳蛋脂目标并建档"
+- "记一下午饭：熟米饭 200g、去皮鸡腿 150g、西兰花 150g，算下热量和碳蛋脂，更新我的饮食看板"
+- "我要开始减脂，70kg，每周练 3 次，帮我算每天该吃多少碳水蛋白脂肪并建个档"
 - "健身有必要买肌酸、BCAA 和左旋肉碱吗？训练后老抽筋是不是缺什么？"
 examples_en:
-- "Log my lunch: 200g cooked rice, 150g skinless chicken thigh, 150g broccoli — calculate macros and generate my HTML dashboards."
-- "I want to start cutting, training 3x a week. Set up my profile and daily macro targets."
+- "Log my lunch: 200g cooked rice, 150g skinless chicken thigh, 150g broccoli — calculate calories and macros, and update my diet dashboard."
+- "I want to start cutting at 70kg, training 3x a week. Set up my profile and daily macro targets."
 - "Are creatine, BCAA, or L-carnitine worth buying? I also get cramps after workouts — am I missing any nutrients?"
 version: 1.7.3
 author: "我不是夏威夷"
@@ -25,7 +22,7 @@ slug: fitness-diet-log
 category: "健身"
 tags: ["健身", "饮食", "健康饮食", "饮食结构改善", "减脂", "增肌", "减肥", "健身餐", "算热量", "卡路里", "碳蛋脂", "饮食记录", "营养", "补剂"]
 allowed-tools: Read, Write, Bash
-summary: "拍照/口述记饮食，diet_data.js 前后端分离 + 极简高级风/运动风双主题 HTML 看板任选，内置 1677 条食物成分表与个人专属食物库"
+summary: "拍照或口述记饮食，查 1677 种中国食物表精准算热量与碳蛋脂，自动生成可视化饮食看板与减脂增肌建议"
 ---
 
 # 健身饮食记录
@@ -68,7 +65,7 @@ summary: "拍照/口述记饮食，diet_data.js 前后端分离 + 极简高级�
 0. **开场白（无历史档案时，照此模板说，不要自由发挥）**：
 
 > 您好，我是您的健身饮食助手。我可以帮您做这 4 件事：
-> 1. **饮食记录与拍照算热量**：口述报数、发包装营养标签或拍餐食照片，帮您查 1677 条中国食物成分表算碳蛋脂和热量，数据存进独立 `diet_data.js` 文件，可自由选择 **极简高级风** 或 **运动风** HTML 看板查看（改完数据刷新即生效）。
+> 1. **饮食记录与拍照算热量**：口述报数、发包装营养标签或拍餐食照片，帮您查 1677 条中国食物成分表算碳蛋脂和热量，自动把每天的记录整理成可视化饮食看板（支持「极简高级风」和「运动风」两套风格，记录保存在本地，随时打开就能看趋势和差额）。
 > 2. **减脂 / 增肌饮食方案**：按您的体重、性别和训练量算每天碳蛋脂目标，配合 10 天复盘微调。
 > 3. **膳食结构与补剂建议**：按中国膳食指南评估吃得健不健康，提供微量元素与常见运动补剂（肌酸、蛋白粉、咖啡因、鱼油、β-丙氨酸、电解质及避坑清单）的循证建议。
 > 4. **专属个人饮食库（一次录入，长期复用）**：在本地为您记住专属的拍照量尺和常吃食物标签，以后报“一勺蛋白粉”“一碗燕麦”直接按您买的那款精准核算，不用反复发图。
