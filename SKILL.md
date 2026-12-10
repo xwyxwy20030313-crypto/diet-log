@@ -1,12 +1,12 @@
 ---
 name: fitness-diet-log
 description: |
-  给普通人和健身人群的轻量饮食记录表。拍照、发包装标签或口述吃喝，查 1677 种中国食物成分表精准算热量和碳水蛋白脂肪，自动写入本地 Excel 饮食记录表并核对每日差额。支持手指和手机拍照量尺定标，越记越准，不记训练计划，不替代医生诊断，疾病、孕期哺乳期及未成年人饮食建议遵医嘱。
+  给日常控饮食人群的轻量饮食记录工具。拍照、发包装标签或口述吃喝，查 1677 种中国食物成分表精准算热量和碳水蛋白脂肪，自动写入本地 Excel 饮食记录表并核对每日差额。支持手指和手机拍照量尺定标，越记越准，不记训练计划，不替代医生诊断，疾病、孕期哺乳期及未成年人饮食建议遵医嘱。
   适用场景：记一下今天吃了什么、拍照或发营养标签算热量与碳蛋脂、看今天还差多少、生成或更新饮食记录 Excel 表。
-display_name: 饮食记录表 | 拍照算热量·自动写 Excel
-display_name_en: Diet Log Sheet | Photo Calories & Auto Excel
-description_zh: "给普通人和健身人群的轻量饮食记录表。拍照、发包装标签或口述吃喝，查 1677 种中国常见食物成分表精准算清热量和碳水蛋白脂肪，自动写入本地 Excel 表格并核对「已吃→应吃→差额」，支持拍照量尺定标让估重更准。"
-description_en: "A lightweight diet logger and calorie calculator for everyday eaters and fitness enthusiasts. Log meals by text, nutrition label, or photo using a 1,677-item Chinese food composition table, calculate calories and macros accurately, and automatically save records into a structured local Excel workbook."
+display_name: 饮食记录 | 拍照算热量·写 Excel
+display_name_en: Diet Log | Photo Calories & Excel
+description_zh: "给日常控饮食人群的轻量饮食记录工具。拍照、发包装标签或口述吃喝，查 1677 种中国常见食物成分表精准算清热量和碳水蛋白脂肪，自动写入本地 Excel 表格并核对「已吃→应吃→差额」，支持拍照量尺定标让估重更准。"
+description_en: "A lightweight diet logger and calorie calculator for everyday eaters. Log meals by text, nutrition label, or photo using a 1,677-item Chinese food composition table, calculate calories and macros accurately, and automatically save records into a structured local Excel workbook."
 examples_zh:
 - "记一下午饭：熟米饭 200g、去皮鸡腿 150g、西兰花 150g，算下热量和碳蛋脂并记进 Excel"
 - "（发食物包装营养表或餐食照片）帮我算一下这顿吃了多少热量，今天还差多少"
@@ -25,7 +25,7 @@ allowed-tools: Read, Write, Bash
 summary: "拍照或口述记饮食，查 1677 种中国食物成分表精准算热量与碳蛋脂，自动写入本地五表 Excel 台账"
 ---
 
-# 饮食记录表
+# 饮食记录
 
 ## 定位（先看这条）
 
