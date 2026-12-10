@@ -15,7 +15,7 @@ examples_en:
 - "Log my lunch: 200g cooked rice, 150g skinless chicken thigh, 150g broccoli — calculate calories and macros, and update my diet dashboard."
 - "I want to start cutting at 70kg, training 3x a week. Set up my profile and daily macro targets."
 - "Are creatine, BCAA, or L-carnitine worth buying? I also get cramps after workouts — am I missing any nutrients?"
-version: 1.7.5
+version: 1.7.6
 author: "我不是夏威夷"
 license: MIT
 slug: fitness-diet-log
