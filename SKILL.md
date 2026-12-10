@@ -1,5 +1,5 @@
 ---
-name: fitness-diet-log
+name: diet-log
 description: |
   给日常控饮食人群的轻量饮食记录工具。拍照、发包装标签或口述吃喝，查 1677 种中国食物成分表精准算热量和碳水蛋白脂肪，自动写入本地 Excel 饮食记录表并核对每日差额。支持手指和手机拍照量尺定标，越记越准，不记训练计划，不替代医生诊断，疾病、孕期哺乳期及未成年人饮食建议遵医嘱。
   适用场景：记一下今天吃了什么、拍照或发营养标签算热量与碳蛋脂、看今天还差多少、生成或更新饮食记录 Excel 表。
@@ -18,7 +18,7 @@ examples_en:
 version: 2.0.0
 author: "我不是夏威夷"
 license: MIT
-slug: fitness-diet-log
+slug: diet-log
 category: "健身"
 tags: ["饮食记录", "算热量", "卡路里", "碳蛋脂", "Excel", "拍照算热量", "减肥", "减脂", "增肌", "健身饮食"]
 allowed-tools: Read, Write, Bash
