@@ -205,6 +205,7 @@
 fitness-diet-log/
 ├── SKILL.md                  # 技能定义（AI 读的流程说明书）
 ├── README.md                 # 本文件（用户手册）
+├── CHANGELOG.md              # 版本更新记录（每次升级的新功能说明）
 ├── DEVELOPER.md              # 开发者交接与维护纪律
 ├── references/               # 三个模块的详细规则 + 膳食指南基准
 ├── data/                     # 1677 条食物成分表 + GI 数据
