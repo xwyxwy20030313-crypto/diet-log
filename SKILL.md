@@ -15,12 +15,12 @@ examples_en:
 - "Log my lunch: 200g cooked rice, 150g skinless chicken thigh, 150g broccoli — calculate calories and macros and save to Excel."
 - "Calculate the calories and macros from this meal photo and tell me how much is left for today."
 - "Set up my Excel diet log profile; I weigh 70kg and want to track my daily intake."
-version: 2.0.0
+version: 2.0.1
 author: "我不是夏威夷"
 license: MIT
 slug: fitness-diet-log
 category: "健身"
-tags: ["饮食记录", "算热量", "卡路里", "碳蛋脂", "Excel", "拍照算热量", "减肥", "减脂", "增肌", "健身饮食"]
+tags: ["饮食记录", "算热量", "卡路里", "碳蛋脂", "Excel", "拍照算热量", "营养标签", "控卡", "减脂", "日常饮食"]
 allowed-tools: Read, Write, Bash
 summary: "拍照或口述记饮食，查 1677 种中国食物成分表精准算热量与碳蛋脂，自动写入本地五表 Excel 台账"
 ---
